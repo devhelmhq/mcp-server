@@ -78625,21 +78625,16 @@
             "description": "Deprecated alias of alertChannelIds",
             "nullable": true,
             "deprecated": true,
-            "items": {
-              "type": "string",
-              "description": "Deprecated alias of alertChannelIds",
-              "format": "uuid",
-              "deprecated": true,
-              "x-devhelm-deprecation": {
-                "added": "2026-11-26",
-                "removeAfter": "2027-03-01",
-                "replacement": "alertChannelIds"
-              }
-            },
             "x-devhelm-deprecation": {
               "added": "2026-11-26",
               "removeAfter": "2027-03-01",
               "replacement": "alertChannelIds"
+            },
+            "items": {
+              "type": "string",
+              "description": "Deprecated alias of alertChannelIds",
+              "format": "uuid",
+              "deprecated": true
             }
           },
           "defaultEnvironmentId": {
@@ -81763,6 +81758,7 @@
               "MONITOR_CODE_CHECK_TEST_UNAVAILABLE",
               "MONITOR_TEST_BUNDLE_UNAVAILABLE",
               "MONITOR_BROWSER_CHECKS_DISABLED",
+              "MONITOR_MULTI_STEP_CHECKS_DISABLED",
               "MONITOR_ENVIRONMENT_REQUIRED",
               "MONITOR_ENVIRONMENT_CLEAR_FORBIDDEN",
               "MONITOR_PACKAGE_XOR_DEFINITION",
@@ -90045,21 +90041,16 @@
             "description": "Deprecated alias of alertChannelIds",
             "nullable": true,
             "deprecated": true,
-            "items": {
-              "type": "string",
-              "description": "Deprecated alias of alertChannelIds",
-              "format": "uuid",
-              "deprecated": true,
-              "x-devhelm-deprecation": {
-                "added": "2026-11-26",
-                "removeAfter": "2027-03-01",
-                "replacement": "alertChannelIds"
-              }
-            },
             "x-devhelm-deprecation": {
               "added": "2026-11-26",
               "removeAfter": "2027-03-01",
               "replacement": "alertChannelIds"
+            },
+            "items": {
+              "type": "string",
+              "description": "Deprecated alias of alertChannelIds",
+              "format": "uuid",
+              "deprecated": true
             }
           },
           "defaultEnvironmentId": {
@@ -92945,75 +92936,6 @@
           }
         },
         "description": "Bounded trace summary for a run"
-      },
-      "SamlResponseDiagnostics": {
-        "type": "object",
-        "properties": {
-          "responseIssuer": {
-            "type": "string",
-            "description": "Issuer the IdP's response named",
-            "nullable": true
-          },
-          "assertionIssuer": {
-            "type": "string",
-            "description": "Issuer the IdP's assertion named",
-            "nullable": true
-          },
-          "expectedIssuer": {
-            "type": "string",
-            "description": "IdP entity ID configured on the connection",
-            "nullable": true
-          },
-          "destination": {
-            "type": "string",
-            "description": "Address the IdP sent the response to",
-            "nullable": true
-          },
-          "expectedDestination": {
-            "type": "string",
-            "description": "Sign-in URL (ACS) configured on the connection",
-            "nullable": true
-          },
-          "audiences": {
-            "type": "array",
-            "description": "Audiences the assertion was restricted to, up to 5",
-            "nullable": true,
-            "items": {
-              "type": "string",
-              "description": "Audiences the assertion was restricted to, up to 5"
-            }
-          },
-          "expectedAudience": {
-            "type": "string",
-            "description": "Entity ID the connection gives the IdP (SP entity ID)",
-            "nullable": true
-          },
-          "inResponseTo": {
-            "type": "string",
-            "description": "Request ID the IdP said it answered",
-            "nullable": true
-          },
-          "expectedInResponseTo": {
-            "type": "string",
-            "description": "ID of the sign-in request DevHelm sent",
-            "nullable": true
-          },
-          "signingCertificateSha256": {
-            "type": "string",
-            "description": "SHA-256 fingerprint of the certificate the IdP signed with, lowercase hex",
-            "nullable": true
-          },
-          "storedCertificateSha256": {
-            "type": "array",
-            "description": "SHA-256 fingerprints of the IdP certificates the connection trusts",
-            "nullable": true,
-            "items": {
-              "type": "string",
-              "description": "SHA-256 fingerprints of the IdP certificates the connection trusts"
-            }
-          }
-        },
-        "description": "What the IdP's SAML response said beside what was expected"
       },
       "ScheduledMaintenanceDto": {
         "required": [
@@ -96635,7 +96557,7 @@
           },
           "assertedIssuer": {
             "type": "string",
-            "description": "Entity ID the IdP's response was issued as",
+            "description": "Entity ID the IdP signed the assertion as",
             "nullable": true
           },
           "assertedEmail": {
@@ -96658,14 +96580,6 @@
             "description": "When the IdP answered; null while pending",
             "format": "date-time",
             "nullable": true
-          },
-          "samlResponse": {
-            "nullable": true,
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/SamlResponseDiagnostics"
-              }
-            ]
           }
         }
       },
@@ -96892,14 +96806,6 @@
             "type": "string",
             "description": "Address the viewer connected from; null when an admin acted",
             "nullable": true
-          },
-          "samlResponse": {
-            "nullable": true,
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/SamlResponseDiagnostics"
-              }
-            ]
           }
         },
         "description": "Items on this page"
@@ -99072,6 +98978,7 @@
               "MONITOR_CODE_CHECK_TEST_UNAVAILABLE",
               "MONITOR_TEST_BUNDLE_UNAVAILABLE",
               "MONITOR_BROWSER_CHECKS_DISABLED",
+              "MONITOR_MULTI_STEP_CHECKS_DISABLED",
               "MONITOR_ENVIRONMENT_REQUIRED",
               "MONITOR_ENVIRONMENT_CLEAR_FORBIDDEN",
               "MONITOR_PACKAGE_XOR_DEFINITION",
@@ -103924,21 +103831,16 @@
             "description": "Deprecated alias of alertChannelIds; null clears the existing value",
             "nullable": true,
             "deprecated": true,
-            "items": {
-              "type": "string",
-              "description": "Deprecated alias of alertChannelIds; null clears the existing value",
-              "format": "uuid",
-              "deprecated": true,
-              "x-devhelm-deprecation": {
-                "added": "2026-11-26",
-                "removeAfter": "2027-03-01",
-                "replacement": "alertChannelIds"
-              }
-            },
             "x-devhelm-deprecation": {
               "added": "2026-11-26",
               "removeAfter": "2027-03-01",
               "replacement": "alertChannelIds"
+            },
+            "items": {
+              "type": "string",
+              "description": "Deprecated alias of alertChannelIds; null clears the existing value",
+              "format": "uuid",
+              "deprecated": true
             }
           },
           "defaultEnvironmentId": {
