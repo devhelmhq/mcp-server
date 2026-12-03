@@ -78625,16 +78625,21 @@
             "description": "Deprecated alias of alertChannelIds",
             "nullable": true,
             "deprecated": true,
-            "x-devhelm-deprecation": {
-              "added": "2026-11-26",
-              "removeAfter": "2027-03-01",
-              "replacement": "alertChannelIds"
-            },
             "items": {
               "type": "string",
               "description": "Deprecated alias of alertChannelIds",
               "format": "uuid",
-              "deprecated": true
+              "deprecated": true,
+              "x-devhelm-deprecation": {
+                "added": "2026-11-26",
+                "removeAfter": "2027-03-01",
+                "replacement": "alertChannelIds"
+              }
+            },
+            "x-devhelm-deprecation": {
+              "added": "2026-11-26",
+              "removeAfter": "2027-03-01",
+              "replacement": "alertChannelIds"
             }
           },
           "defaultEnvironmentId": {
@@ -81923,6 +81928,7 @@
               "SUBSCRIPTION_CANCELING",
               "SUBSCRIPTION_CADENCE_UNAVAILABLE",
               "SUBSCRIPTION_PRICES_INVALID",
+              "SUBSCRIPTION_MANAGED_MANUALLY",
               "BILLING_OVERAGE_CAP_INVALID",
               "BILLING_OVERAGE_NOT_ACTIVE",
               "SERVICE_SUBSCRIPTION_FREE_TIER_LIMIT",
@@ -90041,16 +90047,21 @@
             "description": "Deprecated alias of alertChannelIds",
             "nullable": true,
             "deprecated": true,
-            "x-devhelm-deprecation": {
-              "added": "2026-11-26",
-              "removeAfter": "2027-03-01",
-              "replacement": "alertChannelIds"
-            },
             "items": {
               "type": "string",
               "description": "Deprecated alias of alertChannelIds",
               "format": "uuid",
-              "deprecated": true
+              "deprecated": true,
+              "x-devhelm-deprecation": {
+                "added": "2026-11-26",
+                "removeAfter": "2027-03-01",
+                "replacement": "alertChannelIds"
+              }
+            },
+            "x-devhelm-deprecation": {
+              "added": "2026-11-26",
+              "removeAfter": "2027-03-01",
+              "replacement": "alertChannelIds"
             }
           },
           "defaultEnvironmentId": {
@@ -99143,6 +99154,7 @@
               "SUBSCRIPTION_CANCELING",
               "SUBSCRIPTION_CADENCE_UNAVAILABLE",
               "SUBSCRIPTION_PRICES_INVALID",
+              "SUBSCRIPTION_MANAGED_MANUALLY",
               "BILLING_OVERAGE_CAP_INVALID",
               "BILLING_OVERAGE_NOT_ACTIVE",
               "SERVICE_SUBSCRIPTION_FREE_TIER_LIMIT",
@@ -103831,16 +103843,21 @@
             "description": "Deprecated alias of alertChannelIds; null clears the existing value",
             "nullable": true,
             "deprecated": true,
-            "x-devhelm-deprecation": {
-              "added": "2026-11-26",
-              "removeAfter": "2027-03-01",
-              "replacement": "alertChannelIds"
-            },
             "items": {
               "type": "string",
               "description": "Deprecated alias of alertChannelIds; null clears the existing value",
               "format": "uuid",
-              "deprecated": true
+              "deprecated": true,
+              "x-devhelm-deprecation": {
+                "added": "2026-11-26",
+                "removeAfter": "2027-03-01",
+                "replacement": "alertChannelIds"
+              }
+            },
+            "x-devhelm-deprecation": {
+              "added": "2026-11-26",
+              "removeAfter": "2027-03-01",
+              "replacement": "alertChannelIds"
             }
           },
           "defaultEnvironmentId": {
