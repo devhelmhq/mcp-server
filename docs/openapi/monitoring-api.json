@@ -4895,7 +4895,7 @@
           "Definitions"
         ],
         "summary": "Get definition with Heads",
-        "operationId": "get_14",
+        "operationId": "get_15",
         "parameters": [
           {
             "name": "id",
@@ -37654,7 +37654,7 @@
           "Revisions"
         ],
         "summary": "Get revision package",
-        "operationId": "get_13",
+        "operationId": "get_14",
         "parameters": [
           {
             "name": "id",
@@ -69581,7 +69581,7 @@
         "tags": [
           "synthetics-runtime-profile-controller"
         ],
-        "operationId": "get_12",
+        "operationId": "get_13",
         "parameters": [
           {
             "name": "id",
@@ -82237,7 +82237,8 @@
               "TRIAL_ALREADY_USED",
               "TRIAL_REQUIRES_V1_CATALOG",
               "TRIAL_BILLING_PLAN_UNAVAILABLE",
-              "TRIAL_BILLING_NOT_SET_UP"
+              "TRIAL_BILLING_NOT_SET_UP",
+              "SETUP_STEP_UNKNOWN"
             ]
           },
           "file": {
@@ -99489,7 +99490,8 @@
               "TRIAL_ALREADY_USED",
               "TRIAL_REQUIRES_V1_CATALOG",
               "TRIAL_BILLING_PLAN_UNAVAILABLE",
-              "TRIAL_BILLING_NOT_SET_UP"
+              "TRIAL_BILLING_NOT_SET_UP",
+              "SETUP_STEP_UNKNOWN"
             ]
           },
           "field": {
