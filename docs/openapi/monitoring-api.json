@@ -77222,7 +77222,7 @@
             "nullable": true
           }
         },
-        "description": "Advisory source location. Untrusted, and unknown when omitted"
+        "description": "Advisory source location. Unknown when omitted"
       },
       "CodeTestTargetRequest": {
         "type": "object",
@@ -77733,6 +77733,11 @@
               "API",
               "GIT"
             ]
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether this channel is enabled and receives alerts (default: true)",
+            "nullable": true
           }
         }
       },
@@ -81533,7 +81538,13 @@
             "type": "string",
             "description": "Page where an admin can change the plan",
             "nullable": true,
-            "example": "https://app.devhelm.io/dashboard/settings/billing"
+            "example": "https://app.devhelm.io/upgrade?plan=starter&gate=monitor_limit"
+          },
+          "requiredPlan": {
+            "type": "string",
+            "description": "Tier key of the cheapest plan that lifts this limit",
+            "nullable": true,
+            "example": "starter"
           },
           "canRaise": {
             "type": "string",
@@ -81775,6 +81786,7 @@
               "MONITOR_DEFINITION_IN_USE",
               "MONITOR_STATUS_NOT_WRITABLE",
               "MONITOR_PAUSED",
+              "MONITOR_PLAN_HELD",
               "MONITOR_OVERLAY_EXPIRES_IN_PAST",
               "MONITOR_QUARANTINE_FIELDS_REQUIRED",
               "MONITOR_MANAGED_BY_TAKEOVER_REQUIRED",
@@ -81796,6 +81808,7 @@
               "MONITOR_URL_TEMPLATE_INVALID",
               "ALERT_CHANNEL_DISABLED",
               "ALERT_CHANNEL_PLAN_REQUIRED",
+              "ALERT_CHANNEL_INCIDENT_TOOLS_PLAN_REQUIRED",
               "ALERT_CHANNEL_TYPE_IMMUTABLE",
               "ALERT_CHANNEL_CONFIG_INVALID",
               "ALERT_CHANNEL_SLACK_WEBHOOK_INVALID",
@@ -81877,6 +81890,11 @@
               "STATUS_PAGE_VISIBILITY_CHANGE_UI_ONLY",
               "STATUS_PAGE_LOGIN_REQUIRED",
               "STATUS_PAGE_FEATURE_PLAN_REQUIRED",
+              "STATUS_PAGE_LOGO_PLAN_REQUIRED",
+              "STATUS_PAGE_THEME_PLAN_REQUIRED",
+              "STATUS_PAGE_CUSTOM_CSS_PLAN_REQUIRED",
+              "STATUS_PAGE_GROUPS_PLAN_REQUIRED",
+              "STATUS_PAGE_AUDIENCES_PLAN_REQUIRED",
               "STATUS_PAGE_HOSTNAME_FIRST_PARTY_RESERVED",
               "STATUS_PAGE_HOSTNAME_TLD_RESERVED",
               "STATUS_PAGE_HOSTNAME_TAKEN",
@@ -81929,8 +81947,13 @@
               "SUBSCRIPTION_CADENCE_UNAVAILABLE",
               "SUBSCRIPTION_PRICES_INVALID",
               "SUBSCRIPTION_MANAGED_MANUALLY",
+              "PAYMENT_DECLINED",
               "BILLING_OVERAGE_CAP_INVALID",
               "BILLING_OVERAGE_NOT_ACTIVE",
+              "BILLING_OVERAGE_NOT_OFFERED",
+              "BILLING_INVOICE_CURSOR_INVALID",
+              "BILLING_CUSTOMER_MISSING",
+              "BILLING_INVOICE_PDF_UNAVAILABLE",
               "SERVICE_SUBSCRIPTION_FREE_TIER_LIMIT",
               "SERVICE_SUBSCRIPTION_SERVICE_UNAVAILABLE",
               "SERVICE_SUBSCRIPTION_ALERT_CHANNEL_NOT_FOUND",
@@ -82027,6 +82050,7 @@
               "INVITE_EXPIRED",
               "INVITE_EMAIL_MISMATCH",
               "MEMBER_LIMIT_REACHED",
+              "MEMBER_SEAT_HELD",
               "MAINTENANCE_WINDOW_END_BEFORE_START",
               "FORENSICS_HASH_BLANK",
               "FORENSICS_HASH_INVALID",
@@ -82073,6 +82097,7 @@
               "ADMIN_PROBE_NO_OFFICIAL_URL",
               "ADMIN_PROBE_URL_MALFORMED",
               "ADMIN_LIFECYCLE_TRANSITION_INVALID",
+              "ADMIN_ENTITLEMENT_CATALOG_MOVE_REFUSED",
               "CLOUDFLARE_REQUEST_FAILED",
               "CLOUDFLARE_API_ERROR",
               "FIELD_REQUIRED",
@@ -82093,6 +82118,7 @@
               "CARRIER_CREDITS_EXHAUSTED",
               "SYNTHETICS_USAGE_RESERVED",
               "TESTING_QUOTA_EXHAUSTED",
+              "TESTING_INBOX_QUOTA_EXHAUSTED",
               "RATE_LIMITED",
               "NOTIFY_RATE",
               "SCOPE_REQUIRED",
@@ -82160,6 +82186,7 @@
               "SP_MAINTENANCE_REMINDER_IN_PAST",
               "SP_MAINTENANCE_REMINDER_NOT_FOR_INCIDENT",
               "ORG_SSO_PLAN_REQUIRED",
+              "ORG_SSO_CONNECTION_LIMIT_REACHED",
               "ORG_SSO_ENFORCEMENT_NOT_READY",
               "ORG_SSO_DEFAULT_ROLE_INVALID",
               "SP_POSTMORTEM_INCIDENT_NOT_RESOLVED",
@@ -82202,7 +82229,15 @@
               "STATUS_PAGE_GROUP_AUDIENCE_CONFLICT",
               "SP_INCIDENT_AUDIENCE_NOT_FOUND",
               "SP_INCIDENT_AUDIENCE_CANNOT_SEE_COMPONENT",
-              "STATUS_PAGE_SIGN_IN_METHOD_REQUIRED"
+              "STATUS_PAGE_SIGN_IN_METHOD_REQUIRED",
+              "PLAN_KEEP_OVER_LIMIT",
+              "PLAN_KEEP_UNKNOWN_RESOURCE",
+              "TRIAL_NOT_ACTIVE",
+              "TRIAL_EXTENSION_NOT_ELIGIBLE",
+              "TRIAL_ALREADY_USED",
+              "TRIAL_REQUIRES_V1_CATALOG",
+              "TRIAL_BILLING_PLAN_UNAVAILABLE",
+              "TRIAL_BILLING_NOT_SET_UP"
             ]
           },
           "file": {
@@ -85541,10 +85576,11 @@
               "warn"
             ]
           }
-        }
+        },
+        "description": "Assertions evaluated against each check result; null on list responses"
       },
       "MonitorAuthConfig": {
-        "description": "New authentication configuration (full replacement)",
+        "description": "Authentication config; populated on single-monitor responses",
         "discriminator": {
           "propertyName": "type",
           "mapping": {
@@ -92876,7 +92912,7 @@
             }
           }
         },
-        "description": "Deprecated workspace runtime default"
+        "description": "Runtime profile containing this image"
       },
       "RuntimeRegionAvailability": {
         "required": [
@@ -97162,8 +97198,7 @@
             "description": "Custom HTML injected into <head> on the public page — grants full script control (analytics, pixels)",
             "nullable": true
           }
-        },
-        "description": "Updated branding configuration; null preserves current"
+        }
       },
       "StatusPageComponentDto": {
         "required": [
@@ -97469,7 +97504,8 @@
           "primary": {
             "type": "boolean"
           }
-        }
+        },
+        "description": "The custom domain, for domain rows"
       },
       "StatusPageDto": {
         "required": [
@@ -97627,7 +97663,8 @@
             "type": "string",
             "format": "date-time"
           }
-        }
+        },
+        "description": "The status page, for status page rows"
       },
       "StatusPageEmailSenderDto": {
         "type": "object",
@@ -99001,6 +99038,7 @@
               "MONITOR_DEFINITION_IN_USE",
               "MONITOR_STATUS_NOT_WRITABLE",
               "MONITOR_PAUSED",
+              "MONITOR_PLAN_HELD",
               "MONITOR_OVERLAY_EXPIRES_IN_PAST",
               "MONITOR_QUARANTINE_FIELDS_REQUIRED",
               "MONITOR_MANAGED_BY_TAKEOVER_REQUIRED",
@@ -99022,6 +99060,7 @@
               "MONITOR_URL_TEMPLATE_INVALID",
               "ALERT_CHANNEL_DISABLED",
               "ALERT_CHANNEL_PLAN_REQUIRED",
+              "ALERT_CHANNEL_INCIDENT_TOOLS_PLAN_REQUIRED",
               "ALERT_CHANNEL_TYPE_IMMUTABLE",
               "ALERT_CHANNEL_CONFIG_INVALID",
               "ALERT_CHANNEL_SLACK_WEBHOOK_INVALID",
@@ -99103,6 +99142,11 @@
               "STATUS_PAGE_VISIBILITY_CHANGE_UI_ONLY",
               "STATUS_PAGE_LOGIN_REQUIRED",
               "STATUS_PAGE_FEATURE_PLAN_REQUIRED",
+              "STATUS_PAGE_LOGO_PLAN_REQUIRED",
+              "STATUS_PAGE_THEME_PLAN_REQUIRED",
+              "STATUS_PAGE_CUSTOM_CSS_PLAN_REQUIRED",
+              "STATUS_PAGE_GROUPS_PLAN_REQUIRED",
+              "STATUS_PAGE_AUDIENCES_PLAN_REQUIRED",
               "STATUS_PAGE_HOSTNAME_FIRST_PARTY_RESERVED",
               "STATUS_PAGE_HOSTNAME_TLD_RESERVED",
               "STATUS_PAGE_HOSTNAME_TAKEN",
@@ -99155,8 +99199,13 @@
               "SUBSCRIPTION_CADENCE_UNAVAILABLE",
               "SUBSCRIPTION_PRICES_INVALID",
               "SUBSCRIPTION_MANAGED_MANUALLY",
+              "PAYMENT_DECLINED",
               "BILLING_OVERAGE_CAP_INVALID",
               "BILLING_OVERAGE_NOT_ACTIVE",
+              "BILLING_OVERAGE_NOT_OFFERED",
+              "BILLING_INVOICE_CURSOR_INVALID",
+              "BILLING_CUSTOMER_MISSING",
+              "BILLING_INVOICE_PDF_UNAVAILABLE",
               "SERVICE_SUBSCRIPTION_FREE_TIER_LIMIT",
               "SERVICE_SUBSCRIPTION_SERVICE_UNAVAILABLE",
               "SERVICE_SUBSCRIPTION_ALERT_CHANNEL_NOT_FOUND",
@@ -99253,6 +99302,7 @@
               "INVITE_EXPIRED",
               "INVITE_EMAIL_MISMATCH",
               "MEMBER_LIMIT_REACHED",
+              "MEMBER_SEAT_HELD",
               "MAINTENANCE_WINDOW_END_BEFORE_START",
               "FORENSICS_HASH_BLANK",
               "FORENSICS_HASH_INVALID",
@@ -99299,6 +99349,7 @@
               "ADMIN_PROBE_NO_OFFICIAL_URL",
               "ADMIN_PROBE_URL_MALFORMED",
               "ADMIN_LIFECYCLE_TRANSITION_INVALID",
+              "ADMIN_ENTITLEMENT_CATALOG_MOVE_REFUSED",
               "CLOUDFLARE_REQUEST_FAILED",
               "CLOUDFLARE_API_ERROR",
               "FIELD_REQUIRED",
@@ -99319,6 +99370,7 @@
               "CARRIER_CREDITS_EXHAUSTED",
               "SYNTHETICS_USAGE_RESERVED",
               "TESTING_QUOTA_EXHAUSTED",
+              "TESTING_INBOX_QUOTA_EXHAUSTED",
               "RATE_LIMITED",
               "NOTIFY_RATE",
               "SCOPE_REQUIRED",
@@ -99386,6 +99438,7 @@
               "SP_MAINTENANCE_REMINDER_IN_PAST",
               "SP_MAINTENANCE_REMINDER_NOT_FOR_INCIDENT",
               "ORG_SSO_PLAN_REQUIRED",
+              "ORG_SSO_CONNECTION_LIMIT_REACHED",
               "ORG_SSO_ENFORCEMENT_NOT_READY",
               "ORG_SSO_DEFAULT_ROLE_INVALID",
               "SP_POSTMORTEM_INCIDENT_NOT_RESOLVED",
@@ -99428,7 +99481,15 @@
               "STATUS_PAGE_GROUP_AUDIENCE_CONFLICT",
               "SP_INCIDENT_AUDIENCE_NOT_FOUND",
               "SP_INCIDENT_AUDIENCE_CANNOT_SEE_COMPONENT",
-              "STATUS_PAGE_SIGN_IN_METHOD_REQUIRED"
+              "STATUS_PAGE_SIGN_IN_METHOD_REQUIRED",
+              "PLAN_KEEP_OVER_LIMIT",
+              "PLAN_KEEP_UNKNOWN_RESOURCE",
+              "TRIAL_NOT_ACTIVE",
+              "TRIAL_EXTENSION_NOT_ELIGIBLE",
+              "TRIAL_ALREADY_USED",
+              "TRIAL_REQUIRES_V1_CATALOG",
+              "TRIAL_BILLING_PLAN_UNAVAILABLE",
+              "TRIAL_BILLING_NOT_SET_UP"
             ]
           },
           "field": {
@@ -99817,7 +99878,7 @@
             "type": "string"
           }
         },
-        "description": "Environment containing this value"
+        "description": "Environment associated with this monitor; null when unassigned"
       },
       "SyntheticsFamilyMetricsDto": {
         "required": [
