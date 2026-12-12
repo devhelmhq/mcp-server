@@ -81226,6 +81226,12 @@
           "overridden": {
             "type": "boolean",
             "description": "Whether this entitlement has an org-level override"
+          },
+          "afterTrialValue": {
+            "type": "integer",
+            "description": "Value once the trial ends; null when no trial is live",
+            "format": "int64",
+            "nullable": true
           }
         },
         "description": "A single resolved entitlement for the organization"
@@ -82238,7 +82244,13 @@
               "TRIAL_REQUIRES_V1_CATALOG",
               "TRIAL_BILLING_PLAN_UNAVAILABLE",
               "TRIAL_BILLING_NOT_SET_UP",
-              "SETUP_STEP_UNKNOWN"
+              "SETUP_STEP_UNKNOWN",
+              "FOUNDER_EMAIL_NOT_PENDING",
+              "FOUNDER_EMAIL_MISSING_COPY",
+              "FOUNDER_LANE_OFF",
+              "UPGRADE_REQUEST_ADMIN",
+              "UPGRADE_REQUEST_UNKNOWN_GATE",
+              "UPGRADE_REQUEST_UNKNOWN_PLAN"
             ]
           },
           "file": {
@@ -99491,7 +99503,13 @@
               "TRIAL_REQUIRES_V1_CATALOG",
               "TRIAL_BILLING_PLAN_UNAVAILABLE",
               "TRIAL_BILLING_NOT_SET_UP",
-              "SETUP_STEP_UNKNOWN"
+              "SETUP_STEP_UNKNOWN",
+              "FOUNDER_EMAIL_NOT_PENDING",
+              "FOUNDER_EMAIL_MISSING_COPY",
+              "FOUNDER_LANE_OFF",
+              "UPGRADE_REQUEST_ADMIN",
+              "UPGRADE_REQUEST_UNKNOWN_GATE",
+              "UPGRADE_REQUEST_UNKNOWN_PLAN"
             ]
           },
           "field": {
