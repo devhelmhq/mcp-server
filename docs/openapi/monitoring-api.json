@@ -97300,6 +97300,11 @@
               "UNDER_MAINTENANCE"
             ]
           },
+          "notMonitored": {
+            "type": "boolean",
+            "description": "True when the component's monitor is paused, so currentStatus says nothing; absent otherwise",
+            "nullable": true
+          },
           "overrideStatus": {
             "type": "string",
             "description": "Active timed override status; null when unset or expired",
@@ -97425,6 +97430,11 @@
               "UNDER_MAINTENANCE"
             ],
             "default": "OPERATIONAL"
+          },
+          "notMonitored": {
+            "type": "boolean",
+            "description": "True when every component in the group is not monitored, so status says nothing; absent otherwise",
+            "nullable": true
           },
           "componentCount": {
             "type": "integer",
@@ -97627,6 +97637,11 @@
               "MAJOR_OUTAGE",
               "UNDER_MAINTENANCE"
             ]
+          },
+          "notMonitored": {
+            "type": "boolean",
+            "description": "True when every component counted in the overall status is not monitored; absent otherwise",
+            "nullable": true
           },
           "openIncident": {
             "nullable": true,
