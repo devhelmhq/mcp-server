@@ -1,5 +1,7 @@
 # DevHelm MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-devhelmhq-mcp-server-c7ebefbb/badge.svg)](https://www.tensorblock.co/mcp/servers/github-devhelmhq-mcp-server-c7ebefbb)
+
 <!-- mcp-name: io.github.devhelmhq/mcp-server -->
 
 [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server for [DevHelm](https://devhelm.io) — gives AI coding assistants (Cursor, Claude Desktop, Windsurf, etc.) access to your uptime monitors, incidents, alerting, and more.
