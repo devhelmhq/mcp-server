@@ -97687,6 +97687,11 @@
           "emailSender": {
             "$ref": "#/components/schemas/StatusPageEmailSenderDto"
           },
+          "searchIndexingAllowed": {
+            "type": "boolean",
+            "description": "Whether the page may appear in search; false keeps it hidden whatever noIndex is",
+            "nullable": true
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time"
